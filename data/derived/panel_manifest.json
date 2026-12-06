@@ -1,0 +1,185 @@
+{
+  "created_utc": "2026-12-06T19:51:59+00:00",
+  "run_id": "20261206T195159Z-whr_2020_2021-57db782a",
+  "config": {
+    "path": "configs/whr_2020_2021_placebo_tol.toml",
+    "sha256": "57DB782A2F5D1B60597C483DE2D9FB16D2489C803E2BF3334091C09919AC58E8",
+    "dataset": "whr_2020_2021"
+  },
+  "inputs": [
+    {
+      "year": 2020,
+      "file": "data/raw/whr_2020_2021/2020.csv",
+      "rows": 153,
+      "rows_config": 153,
+      "columns": [
+        "Country name",
+        "Regional indicator",
+        "Ladder score",
+        "Standard error of ladder score",
+        "upperwhisker",
+        "lowerwhisker",
+        "Logged GDP per capita",
+        "Social support",
+        "Healthy life expectancy",
+        "Freedom to make life choices",
+        "Generosity",
+        "Perceptions of corruption",
+        "Ladder score in Dystopia",
+        "Explained by: Log GDP per capita",
+        "Explained by: Social support",
+        "Explained by: Healthy life expectancy",
+        "Explained by: Freedom to make life choices",
+        "Explained by: Generosity",
+        "Explained by: Perceptions of corruption",
+        "Dystopia + residual"
+      ],
+      "unused_columns": [
+        "Standard error of ladder score",
+        "upperwhisker",
+        "lowerwhisker",
+        "Logged GDP per capita",
+        "Social support",
+        "Healthy life expectancy",
+        "Freedom to make life choices",
+        "Generosity",
+        "Perceptions of corruption",
+        "Ladder score in Dystopia"
+      ],
+      "sha256": "0F6DFE3AE40FEB2B91536E26CF7F3FE101E9DDD0B269C648AD4E64A3A40E911D",
+      "sha256_config": "0F6DFE3AE40FEB2B91536E26CF7F3FE101E9DDD0B269C648AD4E64A3A40E911D"
+    },
+    {
+      "year": 2021,
+      "file": "data/raw/whr_2020_2021/2021.csv",
+      "rows": 149,
+      "rows_config": 149,
+      "columns": [
+        "Country name",
+        "Regional indicator",
+        "Ladder score",
+        "Standard error of ladder score",
+        "upperwhisker",
+        "lowerwhisker",
+        "Logged GDP per capita",
+        "Social support",
+        "Healthy life expectancy",
+        "Freedom to make life choices",
+        "Generosity",
+        "Perceptions of corruption",
+        "Ladder score in Dystopia",
+        "Explained by: Log GDP per capita",
+        "Explained by: Social support",
+        "Explained by: Healthy life expectancy",
+        "Explained by: Freedom to make life choices",
+        "Explained by: Generosity",
+        "Explained by: Perceptions of corruption",
+        "Dystopia + residual"
+      ],
+      "unused_columns": [
+        "Standard error of ladder score",
+        "upperwhisker",
+        "lowerwhisker",
+        "Logged GDP per capita",
+        "Social support",
+        "Healthy life expectancy",
+        "Freedom to make life choices",
+        "Generosity",
+        "Perceptions of corruption",
+        "Ladder score in Dystopia"
+      ],
+      "sha256": "BA2E8711EC2F393C4901F027204CD8C0E23245C9346C1E83FA748912CFEBD526",
+      "sha256_config": "BA2E8711EC2F393C4901F027204CD8C0E23245C9346C1E83FA748912CFEBD526"
+    }
+  ],
+  "column_maps": {
+    "2020": {
+      "country_raw": "Country name",
+      "region": "Regional indicator",
+      "score": "Ladder score",
+      "gdp": "Explained by: Log GDP per capita",
+      "social": "Explained by: Social support",
+      "health": "Explained by: Healthy life expectancy",
+      "freedom": "Explained by: Freedom to make life choices",
+      "trust": "Explained by: Perceptions of corruption",
+      "generosity": "Explained by: Generosity",
+      "residual_published": "Dystopia + residual"
+    },
+    "2021": {
+      "country_raw": "Country name",
+      "region": "Regional indicator",
+      "score": "Ladder score",
+      "gdp": "Explained by: Log GDP per capita",
+      "social": "Explained by: Social support",
+      "health": "Explained by: Healthy life expectancy",
+      "freedom": "Explained by: Freedom to make life choices",
+      "trust": "Explained by: Perceptions of corruption",
+      "generosity": "Explained by: Generosity",
+      "residual_published": "Dystopia + residual"
+    }
+  },
+  "unused_columns": {
+    "2020": [
+      "Standard error of ladder score",
+      "upperwhisker",
+      "lowerwhisker",
+      "Logged GDP per capita",
+      "Social support",
+      "Healthy life expectancy",
+      "Freedom to make life choices",
+      "Generosity",
+      "Perceptions of corruption",
+      "Ladder score in Dystopia"
+    ],
+    "2021": [
+      "Standard error of ladder score",
+      "upperwhisker",
+      "lowerwhisker",
+      "Logged GDP per capita",
+      "Social support",
+      "Healthy life expectancy",
+      "Freedom to make life choices",
+      "Generosity",
+      "Perceptions of corruption",
+      "Ladder score in Dystopia"
+    ]
+  },
+  "aliases": {
+    "applied": {
+      "Macedonia": {
+        "to": "North Macedonia",
+        "rows": 1
+      }
+    },
+    "unused_aliases": [],
+    "raw_names": 154,
+    "canonical_names": 153
+  },
+  "drops": [],
+  "rows": {
+    "raw": 302,
+    "panel": 302,
+    "per_year": {
+      "2020": 153,
+      "2021": 149
+    }
+  },
+  "countries": {
+    "canonical": 153,
+    "all_years_raw": 149,
+    "all_years_panel": 149
+  },
+  "remainder": {
+    "method": "score - sum(six components)",
+    "computed_after_drops": true,
+    "mean_by_year": {
+      "2020": 1.9723175874248366,
+      "2021": 2.430302013422819
+    }
+  },
+  "panel_csv": {
+    "path": "data/derived/panel_whr_2020_2021_placebo_tol.csv",
+    "sha256": "91362CC4343C725CD8DC6C7E94EAB556B6584AEB60B760F5EF20893201A1B384",
+    "bytes": 51066
+  }
+}

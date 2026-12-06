@@ -1,0 +1,229 @@
+{
+  "stage": "load",
+  "run_id": "20261206T181812Z-whr_2020_2021-fedb884c",
+  "created_utc": "2026-12-06T18:18:12+00:00",
+  "python": "3.15.2",
+  "pandas": "3.1.1",
+  "config": {
+    "path": "configs/whr_2020_2021.toml",
+    "sha256": "FEDB884C2DF5F3C103545A82D56D5C889D85FE335D0C8844FA80C559226A938B",
+    "dataset": "whr_2020_2021",
+    "years": [
+      2020,
+      2021
+    ]
+  },
+  "inputs": [
+    {
+      "year": 2020,
+      "file": "data/raw/whr_2020_2021/2020.csv",
+      "rows": 153,
+      "rows_config": 153,
+      "columns": [
+        "Country name",
+        "Regional indicator",
+        "Ladder score",
+        "Standard error of ladder score",
+        "upperwhisker",
+        "lowerwhisker",
+        "Logged GDP per capita",
+        "Social support",
+        "Healthy life expectancy",
+        "Freedom to make life choices",
+        "Generosity",
+        "Perceptions of corruption",
+        "Ladder score in Dystopia",
+        "Explained by: Log GDP per capita",
+        "Explained by: Social support",
+        "Explained by: Healthy life expectancy",
+        "Explained by: Freedom to make life choices",
+        "Explained by: Generosity",
+        "Explained by: Perceptions of corruption",
+        "Dystopia + residual"
+      ],
+      "unused_columns": [
+        "Standard error of ladder score",
+        "upperwhisker",
+        "lowerwhisker",
+        "Logged GDP per capita",
+        "Social support",
+        "Healthy life expectancy",
+        "Freedom to make life choices",
+        "Generosity",
+        "Perceptions of corruption",
+        "Ladder score in Dystopia"
+      ],
+      "sha256": "0F6DFE3AE40FEB2B91536E26CF7F3FE101E9DDD0B269C648AD4E64A3A40E911D",
+      "sha256_config": "0F6DFE3AE40FEB2B91536E26CF7F3FE101E9DDD0B269C648AD4E64A3A40E911D"
+    },
+    {
+      "year": 2021,
+      "file": "data/raw/whr_2020_2021/2021.csv",
+      "rows": 149,
+      "rows_config": 149,
+      "columns": [
+        "Country name",
+        "Regional indicator",
+        "Ladder score",
+        "Standard error of ladder score",
+        "upperwhisker",
+        "lowerwhisker",
+        "Logged GDP per capita",
+        "Social support",
+        "Healthy life expectancy",
+        "Freedom to make life choices",
+        "Generosity",
+        "Perceptions of corruption",
+        "Ladder score in Dystopia",
+        "Explained by: Log GDP per capita",
+        "Explained by: Social support",
+        "Explained by: Healthy life expectancy",
+        "Explained by: Freedom to make life choices",
+        "Explained by: Generosity",
+        "Explained by: Perceptions of corruption",
+        "Dystopia + residual"
+      ],
+      "unused_columns": [
+        "Standard error of ladder score",
+        "upperwhisker",
+        "lowerwhisker",
+        "Logged GDP per capita",
+        "Social support",
+        "Healthy life expectancy",
+        "Freedom to make life choices",
+        "Generosity",
+        "Perceptions of corruption",
+        "Ladder score in Dystopia"
+      ],
+      "sha256": "BA2E8711EC2F393C4901F027204CD8C0E23245C9346C1E83FA748912CFEBD526",
+      "sha256_config": "BA2E8711EC2F393C4901F027204CD8C0E23245C9346C1E83FA748912CFEBD526"
+    }
+  ],
+  "aliases": {
+    "applied": {
+      "Macedonia": {
+        "to": "North Macedonia",
+        "rows": 1
+      }
+    },
+    "unused_aliases": [],
+    "raw_names": 154,
+    "canonical_names": 153
+  },
+  "drops": [],
+  "panel": {
+    "rows": 302,
+    "per_year": {
+      "2020": 153,
+      "2021": 149
+    },
+    "canonical_countries": 153,
+    "countries_all_years_raw": 149,
+    "countries_all_years_panel": 149,
+    "duplicate_keys": 0,
+    "missing_analysis_values": {
+      "score": 0,
+      "gdp": 0,
+      "social": 0,
+      "health": 0,
+      "freedom": 0,
+      "trust": 0,
+      "generosity": 0,
+      "remainder": 0
+    }
+  },
+  "remainder": {
+    "residual_max_abs_diff_by_year": {
+      "2020": 5.017400000095762e-05,
+      "2021": 0.002000000000000224
+    },
+    "mean_by_year": {
+      "2020": 1.9723175874248366,
+      "2021": 2.430302013422819
+    }
+  },
+  "outputs": {
+    "validation_json": "results/20261206T181812Z-whr_2020_2021-fedb884c/validation.json",
+    "row_log_csv": "results/20261206T181812Z-whr_2020_2021-fedb884c/row_log.csv",
+    "panel_csv": "data/derived/panel_whr_2020_2021.csv",
+    "panel_manifest_json": "data/derived/panel_manifest.json"
+  },
+  "checks": [
+    {
+      "id": "L1",
+      "ok": true,
+      "detail": "rows 153/149; both SHA256 match config"
+    },
+    {
+      "id": "L2",
+      "ok": true,
+      "detail": "per-year headers match [columns.<year>] + [unused_columns] (20 declared unused columns)"
+    },
+    {
+      "id": "L3",
+      "ok": true,
+      "detail": "302 raw rows (config 302)"
+    },
+    {
+      "id": "L4",
+      "ok": true,
+      "detail": "154 raw names, 0 unmapped"
+    },
+    {
+      "id": "L5",
+      "ok": true,
+      "detail": "153 canonical names"
+    },
+    {
+      "id": "L6",
+      "ok": true,
+      "detail": "duplicate (year, country) keys: 0"
+    },
+    {
+      "id": "L7",
+      "ok": true,
+      "detail": "no drops configured"
+    },
+    {
+      "id": "L8",
+      "ok": true,
+      "detail": "no missing values in score, gdp, social, health, freedom, trust, generosity, remainder"
+    },
+    {
+      "id": "L9",
+      "ok": true,
+      "detail": "302 panel rows (config 302)"
+    },
+    {
+      "id": "L10",
+      "ok": true,
+      "detail": "years [2020, 2021]"
+    },
+    {
+      "id": "L11",
+      "ok": true,
+      "detail": "153 canonical countries; 149 in both raw years (config 149); 149 in both panel years (config 149)"
+    },
+    {
+      "id": "L12",
+      "ok": true,
+      "detail": "max |score - sum(six) - remainder| = 0.00e+00 (by construction)"
+    },
+    {
+      "id": "L13",
+      "ok": true,
+      "detail": "max |score - sum(six) - residual_published|: 2020 0.00005, 2021 0.00200 (tolerance 0.005)"
+    },
+    {
+      "id": "L14",
+      "ok": true,
+      "detail": "2020 1.9723 (config 1.9723), 2021 2.4303 (config 2.4303)"
+    },
+    {
+      "id": "L15",
+      "ok": true,
+      "detail": "read 302 -> 0 dropped -> 302; every drop row has n_before, n_after, reason"
+    }
+  ],
+  "ok": true
+}

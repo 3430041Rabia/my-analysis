@@ -1,0 +1,630 @@
+{
+  "stage": "manifest",
+  "created_utc": "2026-12-05T17:35:56+00:00",
+  "run_id": "20261205T173552Z-whr_gap-b894978d",
+  "command": "uv run python -m my_analysis run --config configs\\whr_gap.toml",
+  "stages": {
+    "load": "ok",
+    "analyse": "ok",
+    "critic": "ok",
+    "report": "ok"
+  },
+  "config": {
+    "path": "configs/whr_gap.toml",
+    "sha256": "B894978DA1A78C679B89BEDA375B4023DC2DCC682B209F54476A52B0A987450F",
+    "dataset": "whr_gap"
+  },
+  "panel": {
+    "path": "data/derived/panel.csv",
+    "sha256": "0016FAB1B616F92959774A4CF1E12CEE0F2AD46675973D960F7F615078CD1640"
+  },
+  "versions": {
+    "python": "3.15.2",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4"
+  },
+  "seeds": {
+    "bootstrap": 20261202,
+    "placebo": 20261205,
+    "rebootstrap": 20261206
+  },
+  "decision": {
+    "d1": {
+      "estimate": -0.41625419882911635,
+      "ci_low": -0.4762981971545909,
+      "ci_high": -0.35942931229534764,
+      "upper_bound": -0.35942931229534764,
+      "criterion": "pooled 95% CI upper bound < 0",
+      "ok": true
+    },
+    "d2": {
+      "reference_sign": "negative",
+      "years_negative": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+      ],
+      "n_negative": 5,
+      "n_years": 5,
+      "criterion": ">=4 of 5 year estimates negative",
+      "ok": true,
+      "flips": []
+    },
+    "d3_critic": true
+  },
+  "critic": {
+    "passed": true,
+    "core_passed": true,
+    "extras_passed": true,
+    "n_core_passed": 10,
+    "n_core": 10,
+    "n_extras_passed": 4,
+    "n_extras": 4,
+    "failed": []
+  },
+  "outputs": {
+    "validation.json": "3F4556C403895A4008DE5D271A62DEB3945B8590EB270E48FCB671EB090A4992",
+    "row_log.csv": "60329823E03CF577B4BEE8225095BE2A0BCC89F4818197FE33A7BAB525CA7535",
+    "decomposition.csv": "5A2303083DA95DDFE5CB3ACBF173222C11B1D98F10E20BBEA1336BCA32776B3E",
+    "tercile_shares.csv": "4235B83B60A853637719BC3BFDF5D12A14C63598BFD67687375AF66EA07FEA42",
+    "bootstrap.json": "1842D06301503B646CC811B216A593C1B9DD8C0FFDFEFAA1A04470473893B005",
+    "critic_report.json": "B0AD00CE83FC58F2312257C199A8B440E7805AA0D1CFFE18BF295B229EAA19BE",
+    "report.md": "64E078E6A6921541B9EBBD022F6B714E67DDBD81FE89F599BAF0791CEB5E169A"
+  },
+  "report": {
+    "path": "report.md",
+    "sha256": "64E078E6A6921541B9EBBD022F6B714E67DDBD81FE89F599BAF0791CEB5E169A"
+  },
+  "report_trace": [
+    {
+      "text": "-0.4163",
+      "value": -0.41625419882911635,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.pooled.estimate"
+    },
+    {
+      "text": "-0.4763",
+      "value": -0.4762981971545909,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.pooled.ci_low"
+    },
+    {
+      "text": "-0.3594",
+      "value": -0.35942931229534764,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.pooled.ci_high"
+    },
+    {
+      "text": "781",
+      "value": 781.0,
+      "decimals": 0,
+      "kind": "count",
+      "file": "validation.json",
+      "selector": "panel.rows"
+    },
+    {
+      "text": "164",
+      "value": 164.0,
+      "decimals": 0,
+      "kind": "count",
+      "file": "validation.json",
+      "selector": "panel.canonical_countries"
+    },
+    {
+      "text": "146",
+      "value": 146.0,
+      "decimals": 0,
+      "kind": "count",
+      "file": "validation.json",
+      "selector": "panel.countries_all_years_raw"
+    },
+    {
+      "text": "145",
+      "value": 145.0,
+      "decimals": 0,
+      "kind": "count",
+      "file": "validation.json",
+      "selector": "panel.countries_all_years_panel"
+    },
+    {
+      "text": "100",
+      "value": 100.0,
+      "decimals": 0,
+      "kind": "count",
+      "file": "bootstrap.json",
+      "selector": "rows.benchmark"
+    },
+    {
+      "text": "20",
+      "value": 20.0,
+      "decimals": 0,
+      "kind": "count",
+      "file": "bootstrap.json",
+      "selector": "rows.benchmark_per_year"
+    },
+    {
+      "text": "681",
+      "value": 681.0,
+      "decimals": 0,
+      "kind": "count",
+      "file": "bootstrap.json",
+      "selector": "rows.nonbenchmark"
+    },
+    {
+      "text": "95%",
+      "value": 0.95,
+      "decimals": 0,
+      "kind": "percent",
+      "file": "bootstrap.json",
+      "selector": "bootstrap.ci"
+    },
+    {
+      "text": "227",
+      "value": 227.0,
+      "decimals": 0,
+      "kind": "count",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "bottom"
+        },
+        "column": "n_rows"
+      }
+    },
+    {
+      "text": "0.7068",
+      "value": 0.7067512342237644,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "bottom"
+        },
+        "column": "s_material"
+      }
+    },
+    {
+      "text": "0.1315",
+      "value": 0.13150447365614507,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "bottom"
+        },
+        "column": "s_institutional"
+      }
+    },
+    {
+      "text": "0.0242",
+      "value": 0.02417916684932844,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "bottom"
+        },
+        "column": "s_generosity"
+      }
+    },
+    {
+      "text": "0.1376",
+      "value": 0.1375651252707622,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "bottom"
+        },
+        "column": "s_unexplained"
+      }
+    },
+    {
+      "text": "0.3363",
+      "value": 0.3363407264313405,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "bottom"
+        },
+        "column": "s_gdp"
+      }
+    },
+    {
+      "text": "227",
+      "value": 227.0,
+      "decimals": 0,
+      "kind": "count",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "middle"
+        },
+        "column": "n_rows"
+      }
+    },
+    {
+      "text": "0.5196",
+      "value": 0.5195677662781383,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "middle"
+        },
+        "column": "s_material"
+      }
+    },
+    {
+      "text": "0.1732",
+      "value": 0.17317633143495645,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "middle"
+        },
+        "column": "s_institutional"
+      }
+    },
+    {
+      "text": "0.0573",
+      "value": 0.057280947280632794,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "middle"
+        },
+        "column": "s_generosity"
+      }
+    },
+    {
+      "text": "0.2500",
+      "value": 0.24997495500627237,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "middle"
+        },
+        "column": "s_unexplained"
+      }
+    },
+    {
+      "text": "0.2326",
+      "value": 0.23256582490779862,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "middle"
+        },
+        "column": "s_gdp"
+      }
+    },
+    {
+      "text": "227",
+      "value": 227.0,
+      "decimals": 0,
+      "kind": "count",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "top"
+        },
+        "column": "n_rows"
+      }
+    },
+    {
+      "text": "0.2905",
+      "value": 0.29049703539464805,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "top"
+        },
+        "column": "s_material"
+      }
+    },
+    {
+      "text": "0.2367",
+      "value": 0.23666153587180422,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "top"
+        },
+        "column": "s_institutional"
+      }
+    },
+    {
+      "text": "0.1055",
+      "value": 0.1054504889402811,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "top"
+        },
+        "column": "s_generosity"
+      }
+    },
+    {
+      "text": "0.3674",
+      "value": 0.36739093979326654,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "top"
+        },
+        "column": "s_unexplained"
+      }
+    },
+    {
+      "text": "0.0961",
+      "value": 0.0961245802677779,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "tercile_shares.csv",
+      "selector": {
+        "where": {
+          "scope": "pooled",
+          "tercile": "top"
+        },
+        "column": "s_gdp"
+      }
+    },
+    {
+      "text": "-0.4163",
+      "value": -0.41625419882911635,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.pooled.estimate"
+    },
+    {
+      "text": "-0.4763",
+      "value": -0.4762981971545909,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.pooled.ci_low"
+    },
+    {
+      "text": "-0.3594",
+      "value": -0.35942931229534764,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.pooled.ci_high"
+    },
+    {
+      "text": "-0.4390",
+      "value": -0.4390424797991298,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2015.estimate"
+    },
+    {
+      "text": "-0.4983",
+      "value": -0.4982568089445987,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2015.ci_low"
+    },
+    {
+      "text": "-0.3820",
+      "value": -0.38202736438186324,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2015.ci_high"
+    },
+    {
+      "text": "-0.3839",
+      "value": -0.3838662936166788,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2016.estimate"
+    },
+    {
+      "text": "-0.4527",
+      "value": -0.4526577462182583,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2016.ci_low"
+    },
+    {
+      "text": "-0.3170",
+      "value": -0.31699736360053077,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2016.ci_high"
+    },
+    {
+      "text": "-0.4059",
+      "value": -0.4059277524727479,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2017.estimate"
+    },
+    {
+      "text": "-0.4745",
+      "value": -0.47446245591123243,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2017.ci_low"
+    },
+    {
+      "text": "-0.3394",
+      "value": -0.33939836889056735,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2017.ci_high"
+    },
+    {
+      "text": "-0.4083",
+      "value": -0.408329760974678,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2018.estimate"
+    },
+    {
+      "text": "-0.4781",
+      "value": -0.47807138951024936,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2018.ci_low"
+    },
+    {
+      "text": "-0.3398",
+      "value": -0.3397696516278407,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2018.ci_high"
+    },
+    {
+      "text": "-0.4429",
+      "value": -0.4428627480052905,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2019.estimate"
+    },
+    {
+      "text": "-0.5096",
+      "value": -0.5095509585639377,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2019.ci_low"
+    },
+    {
+      "text": "-0.3800",
+      "value": -0.37995533984939656,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "delta_material.by_year.2019.ci_high"
+    },
+    {
+      "text": "-0.4104",
+      "value": -0.41042206782573587,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "sensitivity.2015-2017.estimate"
+    },
+    {
+      "text": "-0.4729",
+      "value": -0.47288031218822885,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "sensitivity.2015-2017.ci_low"
+    },
+    {
+      "text": "-0.3520",
+      "value": -0.35196912692797155,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "sensitivity.2015-2017.ci_high"
+    },
+    {
+      "text": "-0.4185",
+      "value": -0.41845474289858803,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "sensitivity.no_2018.estimate"
+    },
+    {
+      "text": "-0.4757",
+      "value": -0.47568294949826134,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "sensitivity.no_2018.ci_low"
+    },
+    {
+      "text": "-0.3632",
+      "value": -0.3632309005470941,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "sensitivity.no_2018.ci_high"
+    },
+    {
+      "text": "-0.4859",
+      "value": -0.4858957485857565,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "sensitivity.recomputed_terciles.ci_low"
+    },
+    {
+      "text": "-0.3419",
+      "value": -0.3418867239016675,
+      "decimals": 4,
+      "kind": "decimal",
+      "file": "bootstrap.json",
+      "selector": "sensitivity.recomputed_terciles.ci_high"
+    }
+  ]
+}

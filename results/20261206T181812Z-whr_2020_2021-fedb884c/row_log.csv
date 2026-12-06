@@ -1,0 +1,6 @@
+step,year,n_before,n_after,n_removed,reason
+read,2020.0,,153,0,read 2020.csv: 153 raw rows
+read,2021.0,,149,0,read 2021.csv: 149 raw rows
+alias,,302.0,302,0,applied 1 alias mappings (154 raw names -> 153 canonical)
+benchmark,,302.0,262,40,"20 benchmark rows per year (top Score, ties by country name) excluded from decomposition and terciles"
+tercile,,262.0,262,0,"within-year GDP terciles, sizes 2020 44/45/44; 2021 43/43/43"

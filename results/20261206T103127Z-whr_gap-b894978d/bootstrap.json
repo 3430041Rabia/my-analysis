@@ -1,0 +1,308 @@
+{
+  "stage": "analyse",
+  "created_utc": "2026-12-06T10:31:30+00:00",
+  "python": "3.15.2",
+  "pandas": "3.1.1",
+  "numpy": "2.5.4",
+  "config": {
+    "path": "configs/whr_gap.toml",
+    "sha256": "B894978DA1A78C679B89BEDA375B4023DC2DCC682B209F54476A52B0A987450F",
+    "dataset": "whr_gap"
+  },
+  "panel": {
+    "path": "data/derived/panel.csv",
+    "sha256": "0016FAB1B616F92959774A4CF1E12CEE0F2AD46675973D960F7F615078CD1640",
+    "rows": 781,
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+    ]
+  },
+  "rows": {
+    "panel": 781,
+    "benchmark": 100,
+    "nonbenchmark": 681,
+    "benchmark_per_year": 20
+  },
+  "benchmark": {
+    "rule": "top 20 by Score descending, ties by country name ascending",
+    "per_year": [
+      {
+        "year": 2015,
+        "benchmark_rows": 20,
+        "nonbenchmark_rows": 138,
+        "benchmark_min_score": 6.901,
+        "best_nonbenchmark_score": 6.867,
+        "boundary_tie": false
+      },
+      {
+        "year": 2016,
+        "benchmark_rows": 20,
+        "nonbenchmark_rows": 137,
+        "benchmark_min_score": 6.871,
+        "best_nonbenchmark_score": 6.778,
+        "boundary_tie": false
+      },
+      {
+        "year": 2017,
+        "benchmark_rows": 20,
+        "nonbenchmark_rows": 135,
+        "benchmark_min_score": 6.65199995040894,
+        "best_nonbenchmark_score": 6.64799976348877,
+        "boundary_tie": false
+      },
+      {
+        "year": 2018,
+        "benchmark_rows": 20,
+        "nonbenchmark_rows": 135,
+        "benchmark_min_score": 6.711,
+        "best_nonbenchmark_score": 6.627,
+        "boundary_tie": false
+      },
+      {
+        "year": 2019,
+        "benchmark_rows": 20,
+        "nonbenchmark_rows": 136,
+        "benchmark_min_score": 6.852,
+        "best_nonbenchmark_score": 6.825,
+        "boundary_tie": false
+      }
+    ]
+  },
+  "terciles": {
+    "rule": "within year, sort non-benchmark rows by (gdp asc, country asc); bottom = first round(n/3), middle = next to round(2n/3), top = rest; ties at a cut split by country name",
+    "per_year": [
+      {
+        "year": 2015,
+        "n": 138,
+        "k1": 46,
+        "k2": 92,
+        "gdp_cut_low": 0.59543,
+        "gdp_cut_high": 1.0088,
+        "q1_linear": 0.5975900000000001,
+        "q2_linear": 1.00992,
+        "sizes": {
+          "bottom": 46,
+          "middle": 46,
+          "top": 46
+        }
+      },
+      {
+        "year": 2016,
+        "n": 137,
+        "k1": 46,
+        "k2": 91,
+        "gdp_cut_low": 0.73591,
+        "gdp_cut_high": 1.11306,
+        "q1_linear": 0.7373933333333332,
+        "q2_linear": 1.1144066666666668,
+        "sizes": {
+          "bottom": 46,
+          "middle": 45,
+          "top": 46
+        }
+      },
+      {
+        "year": 2017,
+        "n": 135,
+        "k1": 45,
+        "k2": 90,
+        "gdp_cut_low": 0.737299203872681,
+        "gdp_cut_high": 1.12786877155304,
+        "q1_linear": 0.7638684908548988,
+        "q2_linear": 1.1280562480290732,
+        "sizes": {
+          "bottom": 45,
+          "middle": 45,
+          "top": 45
+        }
+      },
+      {
+        "year": 2018,
+        "n": 135,
+        "k1": 45,
+        "k2": 90,
+        "gdp_cut_low": 0.682,
+        "gdp_cut_high": 1.016,
+        "q1_linear": 0.682,
+        "q2_linear": 1.016,
+        "sizes": {
+          "bottom": 45,
+          "middle": 45,
+          "top": 45
+        }
+      },
+      {
+        "year": 2019,
+        "n": 136,
+        "k1": 45,
+        "k2": 91,
+        "gdp_cut_low": 0.677,
+        "gdp_cut_high": 1.044,
+        "q1_linear": 0.685,
+        "q2_linear": 1.044,
+        "sizes": {
+          "bottom": 45,
+          "middle": 46,
+          "top": 45
+        }
+      }
+    ]
+  },
+  "identity": {
+    "max_abs_error": 1.7763568394002505e-15,
+    "tolerance": 1e-09
+  },
+  "shares": {
+    "ratio_of_sums_max_error": 8.881784197001252e-16,
+    "mean_of_ratios_max_error": 8.881784197001252e-16,
+    "tolerance": 1e-09
+  },
+  "bootstrap": {
+    "seed": 20261202,
+    "reps": 10000,
+    "rng": "PCG64",
+    "ci": 0.95,
+    "unit": "country (all non-benchmark rows of a drawn country)",
+    "benchmark": "fixed at full-sample values",
+    "streams": {
+      "pooled": [
+        0
+      ],
+      "2015": [
+        1
+      ],
+      "2016": [
+        2
+      ],
+      "2017": [
+        3
+      ],
+      "2018": [
+        4
+      ],
+      "2019": [
+        5
+      ],
+      "2015-2017": [
+        6
+      ],
+      "no_2018": [
+        7
+      ],
+      "recomputed": [
+        8
+      ]
+    },
+    "pooled_countries": 146,
+    "empty_tier_replicates": 0
+  },
+  "delta_material": {
+    "definition": "s_material(top) - s_material(bottom)",
+    "pooled": {
+      "estimate": -0.41625419882911635,
+      "ci_low": -0.4762981971545909,
+      "ci_high": -0.35942931229534764
+    },
+    "by_year": {
+      "2015": {
+        "estimate": -0.4390424797991298,
+        "ci_low": -0.4982568089445987,
+        "ci_high": -0.38202736438186324,
+        "countries": 138
+      },
+      "2016": {
+        "estimate": -0.3838662936166788,
+        "ci_low": -0.4526577462182583,
+        "ci_high": -0.31699736360053077,
+        "countries": 137
+      },
+      "2017": {
+        "estimate": -0.4059277524727479,
+        "ci_low": -0.47446245591123243,
+        "ci_high": -0.33939836889056735,
+        "countries": 135
+      },
+      "2018": {
+        "estimate": -0.408329760974678,
+        "ci_low": -0.47807138951024936,
+        "ci_high": -0.3397696516278407,
+        "countries": 135
+      },
+      "2019": {
+        "estimate": -0.4428627480052905,
+        "ci_low": -0.5095509585639377,
+        "ci_high": -0.37995533984939656,
+        "countries": 136
+      }
+    }
+  },
+  "sensitivity": {
+    "2015-2017": {
+      "estimate": -0.41042206782573587,
+      "ci_low": -0.47288031218822885,
+      "ci_high": -0.35196912692797155,
+      "countries": 145,
+      "rows": 410
+    },
+    "no_2018": {
+      "estimate": -0.41845474289858803,
+      "ci_low": -0.47568294949826134,
+      "ci_high": -0.3632309005470941,
+      "countries": 146,
+      "rows": 546
+    },
+    "recomputed_terciles": {
+      "estimate": null,
+      "ci_low": -0.4858957485857565,
+      "ci_high": -0.3418867239016675,
+      "countries": 146,
+      "rows": 681
+    }
+  },
+  "decision": {
+    "d1": {
+      "estimate": -0.41625419882911635,
+      "ci_low": -0.4762981971545909,
+      "ci_high": -0.35942931229534764,
+      "upper_bound": -0.35942931229534764,
+      "criterion": "pooled 95% CI upper bound < 0",
+      "ok": true
+    },
+    "d2": {
+      "reference_sign": "negative",
+      "years_negative": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+      ],
+      "n_negative": 5,
+      "n_years": 5,
+      "criterion": ">=4 of 5 year estimates negative",
+      "ok": true,
+      "flips": []
+    },
+    "d3": "pending_critic",
+    "provisional": "supported",
+    "caveats": []
+  },
+  "checks": {
+    "nonbenchmark_rows": 681,
+    "three_nonempty_tiers_per_year": true,
+    "identity_ok": true,
+    "shares_sum_ok": true,
+    "no_empty_tier_replicates": true,
+    "gap_positive": true
+  },
+  "outputs": {
+    "decomposition_csv": "results/20261206T103127Z-whr_gap-b894978d/decomposition.csv",
+    "tercile_shares_csv": "results/20261206T103127Z-whr_gap-b894978d/tercile_shares.csv",
+    "bootstrap_json": "results/20261206T103127Z-whr_gap-b894978d/bootstrap.json"
+  },
+  "seconds": 2.636
+}

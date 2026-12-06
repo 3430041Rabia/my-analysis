@@ -1,0 +1,310 @@
+{
+  "stage": "load",
+  "run_id": "20261205T125524Z-whr_gap-e140f64c",
+  "created_utc": "2026-12-05T12:55:24+00:00",
+  "python": "3.15.2",
+  "pandas": "3.1.1",
+  "config": {
+    "path": "configs/whr_gap.toml",
+    "sha256": "E140F64C546B1398C720E3FA921CCAA6550BC05DEF65EAF5194A3CB92BD1BB32",
+    "dataset": "whr_gap",
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+    ]
+  },
+  "inputs": [
+    {
+      "year": 2015,
+      "file": "data/raw/2015.csv",
+      "rows": 158,
+      "rows_config": 158,
+      "columns": [
+        "Country",
+        "Region",
+        "Happiness Rank",
+        "Happiness Score",
+        "Standard Error",
+        "Economy (GDP per Capita)",
+        "Family",
+        "Health (Life Expectancy)",
+        "Freedom",
+        "Trust (Government Corruption)",
+        "Generosity",
+        "Dystopia Residual"
+      ],
+      "unused_columns": [
+        "Standard Error"
+      ],
+      "sha256": "D79BE64D11B4E36159242055E028E29EE6B4C3DA6838E62D7A925BDDE26EAB5D",
+      "sha256_config": "D79BE64D11B4E36159242055E028E29EE6B4C3DA6838E62D7A925BDDE26EAB5D"
+    },
+    {
+      "year": 2016,
+      "file": "data/raw/2016.csv",
+      "rows": 157,
+      "rows_config": 157,
+      "columns": [
+        "Country",
+        "Region",
+        "Happiness Rank",
+        "Happiness Score",
+        "Lower Confidence Interval",
+        "Upper Confidence Interval",
+        "Economy (GDP per Capita)",
+        "Family",
+        "Health (Life Expectancy)",
+        "Freedom",
+        "Trust (Government Corruption)",
+        "Generosity",
+        "Dystopia Residual"
+      ],
+      "unused_columns": [
+        "Lower Confidence Interval",
+        "Upper Confidence Interval"
+      ],
+      "sha256": "07DA808A7F9F5A57366D09746F3BE94F9223A8BF6B8B2AF749988C3053F76F49",
+      "sha256_config": "07DA808A7F9F5A57366D09746F3BE94F9223A8BF6B8B2AF749988C3053F76F49"
+    },
+    {
+      "year": 2017,
+      "file": "data/raw/2017.csv",
+      "rows": 155,
+      "rows_config": 155,
+      "columns": [
+        "Country",
+        "Happiness.Rank",
+        "Happiness.Score",
+        "Whisker.high",
+        "Whisker.low",
+        "Economy..GDP.per.Capita.",
+        "Family",
+        "Health..Life.Expectancy.",
+        "Freedom",
+        "Generosity",
+        "Trust..Government.Corruption.",
+        "Dystopia.Residual"
+      ],
+      "unused_columns": [
+        "Whisker.high",
+        "Whisker.low"
+      ],
+      "sha256": "94C0137C411ED8C689F75BEE2DFE62B677A182A797A804D071E9B581FE0F2FA6",
+      "sha256_config": "94C0137C411ED8C689F75BEE2DFE62B677A182A797A804D071E9B581FE0F2FA6"
+    },
+    {
+      "year": 2018,
+      "file": "data/raw/2018.csv",
+      "rows": 156,
+      "rows_config": 156,
+      "columns": [
+        "Overall rank",
+        "Country or region",
+        "Score",
+        "GDP per capita",
+        "Social support",
+        "Healthy life expectancy",
+        "Freedom to make life choices",
+        "Generosity",
+        "Perceptions of corruption"
+      ],
+      "unused_columns": [],
+      "sha256": "5BF2466639EC323D16307D0574CA35263E7808898ACA2F8B48056150D401BCD0",
+      "sha256_config": "5BF2466639EC323D16307D0574CA35263E7808898ACA2F8B48056150D401BCD0"
+    },
+    {
+      "year": 2019,
+      "file": "data/raw/2019.csv",
+      "rows": 156,
+      "rows_config": 156,
+      "columns": [
+        "Overall rank",
+        "Country or region",
+        "Score",
+        "GDP per capita",
+        "Social support",
+        "Healthy life expectancy",
+        "Freedom to make life choices",
+        "Generosity",
+        "Perceptions of corruption"
+      ],
+      "unused_columns": [],
+      "sha256": "90CFD6DB5D8527CAFCBE143297D05BDFFD0066F80D6C505C1E44587329C76F23",
+      "sha256_config": "90CFD6DB5D8527CAFCBE143297D05BDFFD0066F80D6C505C1E44587329C76F23"
+    }
+  ],
+  "aliases": {
+    "applied": {
+      "Hong Kong S.A.R., China": {
+        "to": "Hong Kong",
+        "rows": 1
+      },
+      "Taiwan Province of China": {
+        "to": "Taiwan",
+        "rows": 1
+      },
+      "North Cyprus": {
+        "to": "Northern Cyprus",
+        "rows": 3
+      },
+      "Macedonia": {
+        "to": "North Macedonia",
+        "rows": 4
+      },
+      "Trinidad & Tobago": {
+        "to": "Trinidad and Tobago",
+        "rows": 2
+      },
+      "Somaliland region": {
+        "to": "Somaliland",
+        "rows": 1
+      },
+      "Somaliland Region": {
+        "to": "Somaliland",
+        "rows": 1
+      }
+    },
+    "unused_aliases": [],
+    "raw_names": 170,
+    "canonical_names": 164
+  },
+  "drops": [
+    {
+      "id": "uae_2018",
+      "year": 2018,
+      "country_raw": "United Arab Emirates",
+      "missing_in": "Perceptions of corruption",
+      "missing_columns": [
+        "trust"
+      ],
+      "n_before": 156,
+      "n_after": 155,
+      "reason": "2018 UAE Perceptions of corruption is missing in 2018.csv; drop the row per plan.md section 1 (156 -> 155). 2018 benchmark = top 20 of the remaining rows."
+    }
+  ],
+  "panel": {
+    "rows": 781,
+    "per_year": {
+      "2015": 158,
+      "2016": 157,
+      "2017": 155,
+      "2018": 155,
+      "2019": 156
+    },
+    "canonical_countries": 164,
+    "countries_all_years_raw": 146,
+    "countries_all_years_panel": 145,
+    "duplicate_keys": 0,
+    "missing_analysis_values": {
+      "score": 0,
+      "gdp": 0,
+      "social": 0,
+      "health": 0,
+      "freedom": 0,
+      "trust": 0,
+      "generosity": 0,
+      "remainder": 0
+    }
+  },
+  "remainder": {
+    "residual_max_abs_diff_by_year": {
+      "2015": 0.0005099999999993443,
+      "2016": 0.0004999999999997229,
+      "2017": 0.000498518347728405
+    },
+    "mean_by_year": {
+      "2015": 2.0989593670886073,
+      "2016": 2.3258122929936307,
+      "2017": 1.8502729556343003,
+      "2018": 1.921703225806452,
+      "2019": 1.879871794871795
+    }
+  },
+  "outputs": {
+    "validation_json": "results/20261205T125524Z-whr_gap-e140f64c/validation.json",
+    "row_log_csv": "results/20261205T125524Z-whr_gap-e140f64c/row_log.csv",
+    "panel_csv": "data/derived/panel.csv",
+    "panel_manifest_json": "data/derived/panel_manifest.json"
+  },
+  "checks": [
+    {
+      "id": "L1",
+      "ok": true,
+      "detail": "rows 158/157/155/156/156; all five SHA256 match config"
+    },
+    {
+      "id": "L2",
+      "ok": true,
+      "detail": "per-year headers match [columns.<year>] + [unused_columns] (5 declared unused columns)"
+    },
+    {
+      "id": "L3",
+      "ok": true,
+      "detail": "782 raw rows (config 782)"
+    },
+    {
+      "id": "L4",
+      "ok": true,
+      "detail": "170 raw names, 0 unmapped"
+    },
+    {
+      "id": "L5",
+      "ok": true,
+      "detail": "164 canonical names"
+    },
+    {
+      "id": "L6",
+      "ok": true,
+      "detail": "duplicate (year, country) keys: 0"
+    },
+    {
+      "id": "L7",
+      "ok": true,
+      "detail": "uae_2018: 156 -> 155, missing ['trust']"
+    },
+    {
+      "id": "L8",
+      "ok": true,
+      "detail": "no missing values in score, gdp, social, health, freedom, trust, generosity, remainder"
+    },
+    {
+      "id": "L9",
+      "ok": true,
+      "detail": "781 panel rows (config 781)"
+    },
+    {
+      "id": "L10",
+      "ok": true,
+      "detail": "years [2015, 2016, 2017, 2018, 2019]"
+    },
+    {
+      "id": "L11",
+      "ok": true,
+      "detail": "164 canonical countries; 146 in all five raw years (config 146); 145 in all five panel years after the UAE drop (config 145)"
+    },
+    {
+      "id": "L12",
+      "ok": true,
+      "detail": "max |score - sum(six) - remainder| = 0.00e+00 (by construction)"
+    },
+    {
+      "id": "L13",
+      "ok": true,
+      "detail": "max |score - sum(six) - residual_published|: 2015 0.00051, 2016 0.00050, 2017 0.00050 (tolerance 0.001)"
+    },
+    {
+      "id": "L14",
+      "ok": true,
+      "detail": "2018 1.9217 (config 1.9217), 2019 1.8799 (config 1.8799) after the UAE drop"
+    },
+    {
+      "id": "L15",
+      "ok": true,
+      "detail": "read 782 -> 1 dropped -> 781; every drop row has n_before, n_after, reason"
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,314 @@
+# configs/whr_gap.toml
+#
+# Authoritative dataset facts for the WHR 2015-2019 happiness-gap analysis.
+# Dataset facts live here only; code and the critic read them (plan.md section 2).
+# Raw files are read-only: data/raw/2015.csv ... 2019.csv.
+#
+# plan.md (approved 2026-12-03) is followed exactly. Two places where the
+# written rules could not be satisfied literally are resolved here and flagged
+# in the run report: R1 schema is checked per year (raw files have 12/13/12/9/9
+# columns, not one schema), and R4 uses the explicit analysis_columns list below
+# (which excludes residual_published, region and rank, all structurally absent
+# in some years).
+
+# The 164 canonical countries: 170 raw names minus the six documented aliases.
+# Generated once from the raw files plus [aliases] below, then frozen here.
+canonical_names = [
+  "Afghanistan", "Albania", "Algeria",
+  "Angola", "Argentina", "Armenia",
+  "Australia", "Austria", "Azerbaijan",
+  "Bahrain", "Bangladesh", "Belarus",
+  "Belgium", "Belize", "Benin",
+  "Bhutan", "Bolivia", "Bosnia and Herzegovina",
+  "Botswana", "Brazil", "Bulgaria",
+  "Burkina Faso", "Burundi", "Cambodia",
+  "Cameroon", "Canada", "Central African Republic",
+  "Chad", "Chile", "China",
+  "Colombia", "Comoros", "Congo (Brazzaville)",
+  "Congo (Kinshasa)", "Costa Rica", "Croatia",
+  "Cyprus", "Czech Republic", "Denmark",
+  "Djibouti", "Dominican Republic", "Ecuador",
+  "Egypt", "El Salvador", "Estonia",
+  "Ethiopia", "Finland", "France",
+  "Gabon", "Gambia", "Georgia",
+  "Germany", "Ghana", "Greece",
+  "Guatemala", "Guinea", "Haiti",
+  "Honduras", "Hong Kong", "Hungary",
+  "Iceland", "India", "Indonesia",
+  "Iran", "Iraq", "Ireland",
+  "Israel", "Italy", "Ivory Coast",
+  "Jamaica", "Japan", "Jordan",
+  "Kazakhstan", "Kenya", "Kosovo",
+  "Kuwait", "Kyrgyzstan", "Laos",
+  "Latvia", "Lebanon", "Lesotho",
+  "Liberia", "Libya", "Lithuania",
+  "Luxembourg", "Madagascar", "Malawi",
+  "Malaysia", "Mali", "Malta",
+  "Mauritania", "Mauritius", "Mexico",
+  "Moldova", "Mongolia", "Montenegro",
+  "Morocco", "Mozambique", "Myanmar",
+  "Namibia", "Nepal", "Netherlands",
+  "New Zealand", "Nicaragua", "Niger",
+  "Nigeria", "North Macedonia", "Northern Cyprus",
+  "Norway", "Oman", "Pakistan",
+  "Palestinian Territories", "Panama", "Paraguay",
+  "Peru", "Philippines", "Poland",
+  "Portugal", "Puerto Rico", "Qatar",
+  "Romania", "Russia", "Rwanda",
+  "Saudi Arabia", "Senegal", "Serbia",
+  "Sierra Leone", "Singapore", "Slovakia",
+  "Slovenia", "Somalia", "Somaliland",
+  "South Africa", "South Korea", "South Sudan",
+  "Spain", "Sri Lanka", "Sudan",
+  "Suriname", "Swaziland", "Sweden",
+  "Switzerland", "Syria", "Taiwan",
+  "Tajikistan", "Tanzania", "Thailand",
+  "Togo", "Trinidad and Tobago", "Tunisia",
+  "Turkey", "Turkmenistan", "Uganda",
+  "Ukraine", "United Arab Emirates", "United Kingdom",
+  "United States", "Uruguay", "Uzbekistan",
+  "Venezuela", "Vietnam", "Yemen",
+  "Zambia", "Zimbabwe",
+]
+
+[dataset]
+name = "whr_gap"
+raw_dir = "data/raw"
+years = [2015, 2016, 2017, 2018, 2019]
+
+# One entry per raw file: name, row count and SHA256 as published in
+# data/README.md. The loader hashes before reading and fails on any mismatch.
+[[dataset.files]]
+year = 2015
+file = "2015.csv"
+rows = 158
+sha256 = "D79BE64D11B4E36159242055E028E29EE6B4C3DA6838E62D7A925BDDE26EAB5D"
+
+[[dataset.files]]
+year = 2016
+file = "2016.csv"
+rows = 157
+sha256 = "07DA808A7F9F5A57366D09746F3BE94F9223A8BF6B8B2AF749988C3053F76F49"
+
+[[dataset.files]]
+year = 2017
+file = "2017.csv"
+rows = 155
+sha256 = "94C0137C411ED8C689F75BEE2DFE62B677A182A797A804D071E9B581FE0F2FA6"
+
+[[dataset.files]]
+year = 2018
+file = "2018.csv"
+rows = 156
+sha256 = "5BF2466639EC323D16307D0574CA35263E7808898ACA2F8B48056150D401BCD0"
+
+[[dataset.files]]
+year = 2019
+file = "2019.csv"
+rows = 156
+sha256 = "90CFD6DB5D8527CAFCBE143297D05BDFFD0066F80D6C505C1E44587329C76F23"
+
+# Per-year rename map: canonical panel field -> raw column name in that file.
+# This table doubles as the per-year schema check (R1), together with
+# [unused_columns]: mapped values plus unused names must equal the file's header.
+[columns."2015"]
+country_raw = "Country"
+region = "Region"
+rank = "Happiness Rank"
+score = "Happiness Score"
+gdp = "Economy (GDP per Capita)"
+social = "Family"
+health = "Health (Life Expectancy)"
+freedom = "Freedom"
+trust = "Trust (Government Corruption)"
+generosity = "Generosity"
+residual_published = "Dystopia Residual"
+
+[columns."2016"]
+country_raw = "Country"
+region = "Region"
+rank = "Happiness Rank"
+score = "Happiness Score"
+gdp = "Economy (GDP per Capita)"
+social = "Family"
+health = "Health (Life Expectancy)"
+freedom = "Freedom"
+trust = "Trust (Government Corruption)"
+generosity = "Generosity"
+residual_published = "Dystopia Residual"
+
+[columns."2017"]
+country_raw = "Country"
+rank = "Happiness.Rank"
+score = "Happiness.Score"
+gdp = "Economy..GDP.per.Capita."
+social = "Family"
+health = "Health..Life.Expectancy."
+freedom = "Freedom"
+trust = "Trust..Government.Corruption."
+generosity = "Generosity"
+residual_published = "Dystopia.Residual"
+
+[columns."2018"]
+country_raw = "Country or region"
+rank = "Overall rank"
+score = "Score"
+gdp = "GDP per capita"
+social = "Social support"
+health = "Healthy life expectancy"
+freedom = "Freedom to make life choices"
+trust = "Perceptions of corruption"
+generosity = "Generosity"
+
+[columns."2019"]
+country_raw = "Country or region"
+rank = "Overall rank"
+score = "Score"
+gdp = "GDP per capita"
+social = "Social support"
+health = "Healthy life expectancy"
+freedom = "Freedom to make life choices"
+trust = "Perceptions of corruption"
+generosity = "Generosity"
+
+# Raw columns that are read, counted and then deliberately not carried into the
+# panel. Declaring them keeps the schema check exact: nothing is silently lost.
+[unused_columns]
+"2015" = ["Standard Error"]
+"2016" = ["Lower Confidence Interval", "Upper Confidence Interval"]
+"2017" = ["Whisker.high", "Whisker.low"]
+"2018" = []
+"2019" = []
+
+# Column order of the harmonised panel (data/README.md, "Derived data").
+[panel]
+columns = [
+  "year", "country", "country_raw", "score", "gdp", "social", "health",
+  "freedom", "trust", "generosity", "remainder", "residual_published",
+  "rank", "region", "source_file", "source_row",
+]
+
+[analysis]
+outcome = "score"
+components = ["gdp", "social", "health", "freedom", "trust", "generosity"]
+benchmark_size = 20
+identity_tolerance = 1e-9
+residual_tolerance = 0.001
+# R4 scope: structurally complete columns only. residual_published is absent for
+# 2018-2019, region for 2017-2019; rank is complete but unused by the analysis.
+analysis_columns = [
+  "score", "gdp", "social", "health", "freedom", "trust", "generosity",
+  "remainder",
+]
+# Critic/report vocabulary: which group is the primary contrast, which panel
+# column defines the terciles, and the tier labels in ascending order.
+primary_group = "material"
+tercile_variable = "gdp"
+tercile_labels = ["bottom", "middle", "top"]
+# The group that carries the remainder; its decomposition column is g_unexplained.
+remainder_group = "unexplained"
+
+[analysis.groups]
+material = ["gdp", "social", "health"]
+institutional = ["freedom", "trust"]
+generosity = ["generosity"]
+unexplained = ["remainder"]
+
+[analysis.decision]
+# D2 direction and the minimum number of yearly estimates that must match it.
+direction = "negative"
+min_matching_years = 4
+
+# Sensitivity scopes in TOML order: the share-table rows, the bootstrap stream
+# order and the bootstrap.json keys follow this order. kind = "year_range"
+# (inclusive start/end) or "exclude_year". An empty list is valid.
+[[analysis.sensitivity]]
+label = "2015-2017"
+kind = "year_range"
+start = 2015
+end = 2017
+
+[[analysis.sensitivity]]
+label = "no_2018"
+kind = "exclude_year"
+year = 2018
+
+[analysis.critic]
+# A1 is a sanity bound, not a theorem: ratios of sums can leave [0, 1] if a
+# group's summed gap is negative. A failure here means investigate.
+range_min = -1.0
+range_max = 1.0
+# A2 placebo: one within-year label shuffle with a fixed seed, then a
+# country-cluster bootstrap. The tolerance is fixed; do not tune it after a run.
+placebo_seed = 20261205
+placebo_reps = 2000
+placebo_tolerance = 0.05
+# A4: independent re-bootstrap of the fixed tiers with a different seed. The
+# 2,000 reps and the 0.02 endpoint tolerance are fixed in critic.py so they
+# cannot be tuned after a run; only the seed lives here.
+rebootstrap_seed = 20261206
+
+[analysis.bootstrap]
+# Consumed by analyse.py, carried here because plan.md section 2 puts the seed
+# and the replicate count in the config.
+seed = 20261202
+reps = 10000
+rng = "PCG64"
+ci = 0.95
+
+# Exact aliases only; raw strings are retained in country_raw. No fuzzy matching.
+[aliases]
+"Hong Kong S.A.R., China" = "Hong Kong"
+"Taiwan Province of China" = "Taiwan"
+"North Cyprus" = "Northern Cyprus"
+"Macedonia" = "North Macedonia"
+"Trinidad & Tobago" = "Trinidad and Tobago"
+"Somaliland region" = "Somaliland"
+"Somaliland Region" = "Somaliland"
+
+# Expected counts, from data/README.md. Checked at load; no analysis numbers here.
+[expect]
+total_raw_rows = 782
+panel_rows = 781
+raw_country_names = 170
+canonical_countries = 164
+# plan.md section 9 / data/README.md: 146 countries appear in all five *raw*
+# years. The analysis panel drops the 2018 UAE row, so only 145 countries
+# appear in all five *panel* years. Both facts are checked (L11).
+countries_all_years_raw = 146
+countries_all_years_panel = 145
+# Mean remainder only exists for 2018-2019 (no Dystopia Residual); the README
+# values are post-drop (156 -> 155 rows in 2018).
+remainder_mean_tolerance = 1e-4
+
+[expect.remainder_mean]
+"2018" = 1.9217
+"2019" = 1.8799
+
+# Configured row drops. Explicit (year, country_raw) rather than "drop any row
+# with a NaN": any other missing value is a hard failure, never a silent drop.
+[[drops]]
+id = "uae_2018"
+label = "UAE"
+year = 2018
+country_raw = "United Arab Emirates"
+missing_in = "Perceptions of corruption"
+reason = "2018 UAE Perceptions of corruption is missing in 2018.csv; drop the row per plan.md section 1 (156 -> 155). 2018 benchmark = top 20 of the remaining rows."
+expect_before = 156
+expect_after = 155
+
+# Report strings that name a dataset fact (plan.md section 9).
+[report]
+title = "Happiness-gap decomposition, WHR 2015-2019"
+# Appended after "all five panel years"; leave empty/absent when there are no drops.
+drop_note = "after the 2018 United Arab Emirates drop"
+limitations = [
+  "Cross-year comparability is assumed, not proven: the 2018 edition renames Family to Social support and Trust to Perceptions of corruption.",
+  "Terciles are sorted on GDP, so a lower GDP share in the top tercile is partly mechanical; the GDP-only secondary share is shown next to the material share to make this explicit.",
+  "'Unexplained' is the remainder after the six components, not a measured latent variable; it includes the dystopia contribution.",
+  "The panel is unbalanced: not every canonical country appears in all five years (see the country counts above).",
+  "2015/2016 ranks have ties; use Score for the benchmark, not rank.",
+  "The benchmark mean is fixed at its full-sample value in every replicate, so the interval does not reflect uncertainty about the benchmark itself.",
+  "The 2018 United Arab Emirates row is dropped because its Perceptions of corruption value is missing, so the 2018 benchmark is taken from the remaining rows.",
+  "This is an accounting decomposition, not a causal analysis.",
+]
