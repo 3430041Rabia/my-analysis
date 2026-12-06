@@ -2,7 +2,7 @@
 
 This file is the error analysis for the project. It has 50 dated entries, in the order the events happened (clock times are approximate; 3 and 5 Dec entries were written on those days, the 6 Dec entries on the evening of 6 Dec). Each entry has a type, the claim that was tested, the check I used, what I found, the fix and a lesson.
 
-**Who checked what.** "Me" or "the user" means I ran the check myself (PowerShell hashes, Select-String, Compare-Object, file listings, test runs). "My assistant" is the separate Claude chat I used for planning and review; its own checks and its own errors are labelled. "The agent" is the OpenCode agent. Where I only have the agent's report and did not repeat the check, the entry says so.
+**Who checked what.** "Me" means I ran the check myself (PowerShell hashes, Select-String, Compare-Object, file listings, test runs). "My assistant" is the separate Claude chat I used for planning and review; its own checks and its own errors are labelled. "The agent" is the OpenCode agent. Where I only have the agent's report and did not repeat the check, the entry says so.
 
 **What is in it** (each entry counted once, by its main finding):
 
@@ -26,7 +26,7 @@ This file is the error analysis for the project. It has 50 dated entries, in the
 
 - Several errors were mine or my assistant's, and they are logged in the same way.
 
-- The critic worked on a new dataset: on the 2020+2021 data it rejected numbers typed into our own report text, and it failed a placebo check whose fixed tolerance was calibrated on the first dataset. That tolerance was then loosened after the fact, in a separate run, and the entry says so plainly.
+- The critic worked on a new dataset: on the 2020+2021 data it rejected numbers typed into the report text in the config, and it failed a placebo check whose fixed tolerance was calibrated on the first dataset. That tolerance was then loosened after the fact, in a separate run, and the entry says so plainly.
 
 See REFLECTION.md for what this implies for relying on the agent, and README.md section 5 for how the analysis was verified.
 
@@ -382,13 +382,13 @@ Lesson: a case-insensitive filter on "FAILED" also matches log lines from tests 
 
 Type: assistant's error (requirements). Not an agent error.
 
-Claim: my assistant told the user that generality (running the agent on a second dataset) was not required.
+Claim: my assistant told me that generality (running the agent on a second dataset) was not required.
 
-Check: that statement rested only on the written brief and the rubric, which do not mention generality. The user then shared the transcript of the 17 Nov office hours.
+Check: that statement rested only on the written brief and the rubric, which do not mention generality. I then shared the transcript of the 17 Nov office hours.
 
 Finding: in the office hours the professor states generality as the goal: one command, a dataset with similar variables as input, the analysis as output, the critique codified in the agent, and "similar is okay". The written rubric does not say this. My assistant's earlier statement was wrong about what the professor expects.
 
-Fix: a second dataset (WHR 2020 and 2021, run separately with its own config) and a generality refactor were added to the plan.
+Fix: I decided to add a second dataset (WHR 2020 and 2021, run separately with its own config) and a generality refactor to the plan.
 
 Lesson: the written rubric and what the professor said aloud can differ. Check the recording, not just the document.
 
@@ -398,7 +398,7 @@ Type: design review. The agent made no code change.
 
 Claim: the code is dataset-independent because the dataset facts live in the config.
 
-Check: a read-only Plan-mode session read the code against the config and listed every dataset fact. The user and my assistant reviewed the resulting plan (generality_plan.md) and answered its six decisions.
+Check: a read-only Plan-mode session read the code against the config and listed every dataset fact. My assistant and I reviewed the resulting plan (generality_plan.md), and I answered its six decisions.
 
 Finding: the claim was false for analyse.py. The plan listed hard-coded WHR facts (tier names, group names, the tercile variable, the direction and the "4 of 5" rule, the residual cutoff "<= 2017", the sensitivity scopes, the panel path, report strings, expected counts). It also found config keys that the critic read but analyse ignored (tercile_variable, tercile_labels, direction, min_matching_years), and a [panel] columns section that nothing read. The config said one thing and analyse did another, so a changed config would have been silently ignored.
 
@@ -412,11 +412,11 @@ Type: assistant's error (misreading). Minor.
 
 Claim: my assistant treated the Kaggle link as just one file (2021.csv).
 
-Check: the user corrected this: the link holds several yearly files.
+Check: I corrected this: the link holds several yearly files.
 
 Finding: the archive (mathurinache/world-happiness-report, archive_1.zip) contains yearly files for 2015 to 2022. My assistant had screened only one file's worth of the content.
 
-Fix: the user shared the archive itself, and my assistant screened the files from it (next entry).
+Fix: I shared the archive itself, and my assistant screened the files from it (next entry).
 
 Lesson: open the actual source before assuming what a link contains.
 
@@ -428,7 +428,7 @@ Claim: the 2020 and 2021 files from the Kaggle archive can be run through the ag
 
 Check (my assistant): pandas checks on both files: 153 rows (2020) and 149 rows (2021); no missing values; the components plus the published residual equal the score within 0.0001 (2020) and 0.002 (2021, rounding); 148 countries appear in both years; the column layouts are identical with no year column; 2021.csv starts with a BOM; the Dystopia constants are 1.97 (2020) and 2.43 (2021). My assistant also compared the files with the originals in the archive.
 
-Check (user): Get-FileHash on data/raw/whr_2020_2021/2020.csv and 2021.csv. My assistant compared the hashes with the archive originals: both identical (2020.csv 0F6DFE3A...E911D, 2021.csv BA2E8711...D526).
+Check (me): Get-FileHash on data/raw/whr_2020_2021/2020.csv and 2021.csv. My assistant compared the hashes with the archive originals: both identical (2020.csv 0F6DFE3A...E911D, 2021.csv BA2E8711...D526).
 
 Finding: 2020 and 2021 are usable. Aliases are needed (Macedonia and North Macedonia; Hong Kong S.A.R. of China and the older Hong Kong S.A.R., China). 2022 was deferred: decimal commas stored as text, a different Dystopia constant (1.83), different columns, a trailing "xx" row, and 21 names with asterisks.
 
@@ -436,15 +436,15 @@ Fix/decision: 2020 and 2021 are run as a separate analysis with their own config
 
 Lesson: screening by a person other than the agent found the constraints early, before any config was written.
 
-## 6 Dec 2026, about 13:30, Spot-check: raw 2015 and 2016 rows for Switzerland (user's check, with my assistant's arithmetic)
+## 6 Dec 2026, about 13:30, Spot-check: raw 2015 and 2016 rows for Switzerland (my check, with my assistant's arithmetic)
 
-Type: verification by the user, with arithmetic by my assistant.
+Type: verification by me, with arithmetic by my assistant.
 
 Claim: (a) Switzerland's 2016 values differ from its 2015 values, so the 7.587 in the 2015 rows is specific to 2015; (b) in the raw 2015 file the factor columns add up to the score.
 
-Check (user): Select-String for Switzerland in data/raw/2016.csv; Get-Content of the header line and Select-String for Switzerland in data/raw/2015.csv.
+Check (me): Select-String for Switzerland in data/raw/2016.csv; Get-Content of the header line and Select-String for Switzerland in data/raw/2015.csv.
 
-Check (my assistant, arithmetic on the user's printout): 1.39651 + 1.34951 + 0.94143 + 0.66557 + 0.41978 + 0.29678 + 2.51738 = 7.58696, against a published score of 7.587 (difference 0.00004).
+Check (my assistant, arithmetic on my printout): 1.39651 + 1.34951 + 0.94143 + 0.66557 + 0.41978 + 0.29678 + 2.51738 = 7.58696, against a published score of 7.587 (difference 0.00004).
 
 Finding: (a) the 2016 row has rank 2 and score 7.509; the 2015 row has rank 1 and score 7.587. (b) the sum holds within 0.00004, which is rounding to five decimals. This is one country in one year, not the whole file. The loader's published-residual check (L13, tolerance 0.001) tests this on every row.
 
@@ -458,9 +458,9 @@ Type: process and omission.
 
 Claim: the agent follows "report the table after every step".
 
-Check: before the Build step the user ran robocopy to my-analysis-backup (99 files copied, 0 failed, .venv excluded). The agent's tables, all as reported by the agent: the three pinned hashes matched, the 26 bootstrap values were unchanged, 42 tests passed.
+Check: before the Build step I ran robocopy to my-analysis-backup (99 files copied, 0 failed, .venv excluded). The agent's tables, all as reported by the agent: the three pinned hashes matched, the 26 bootstrap values were unchanged, 42 tests passed.
 
-Finding: (a) At 13:54 the agent started editing analyse.py (step 2) without reporting the step 1 table. The user noticed there was no table in the chat, denied the edit and interrupted. The agent stopped, ran the verification and reported. (b) The step 1 report left out three items that were requested (BOM handling, the residual-year filter, the source of the tolerances). My assistant flagged this and the user sent a follow-up. (c) Step 1b result: the BOM was already handled (read_raw already used utf-8-sig), confirmed by a new test (test_read_raw_accepts_utf8_bom); residual years now come from the column map (2015 to 2017 for whr_gap); the tolerances were already read from the config; 43 tests passed. (d) The agent again wrote helper scripts and test logs to the Temp folder, rewriting compare_run.py three times. Each was approved with Allow once, visible, and outside the project.
+Finding: (a) At 13:54 the agent started editing analyse.py (step 2) without reporting the step 1 table. I noticed there was no table in the chat, denied the edit and interrupted. The agent stopped, ran the verification and reported. (b) The step 1 report left out three items that were requested (BOM handling, the residual-year filter, the source of the tolerances). My assistant flagged this and I sent a follow-up. (c) Step 1b result: the BOM was already handled (read_raw already used utf-8-sig), confirmed by a new test (test_read_raw_accepts_utf8_bom); residual years now come from the column map (2015 to 2017 for whr_gap); the tolerances were already read from the config; 43 tests passed. (d) The agent again wrote helper scripts and test logs to the Temp folder, rewriting compare_run.py three times. Each was approved with Allow once, visible, and outside the project.
 
 Fix: step 1b closed the omissions.
 
@@ -474,7 +474,7 @@ Claim: analyse.py reads its dataset facts from the config.
 
 Check (agent's report): analyse.py now reads the tier labels, the groups (config order, never sorted), the tercile variable, the primary group, the remainder group, and the decision direction and minimum years (only "negative" accepted). panel_path is wired into analyse, critic and __main__. All three pinned hashes matched, the 26 bootstrap values were unchanged, 43 tests passed. The agent said it added no new tests in this step.
 
-Check (user): Compare-Object of configs/whr_gap.toml against the backup. Only a comment line and remainder_group = "unexplained" differ.
+Check (me): Compare-Object of configs/whr_gap.toml against the backup. Only a comment line and remainder_group = "unexplained" differ.
 
 Finding: the config hash changed, so new run ids have a new suffix. The pinned CSVs are unaffected.
 
@@ -486,7 +486,7 @@ Type: process.
 
 Claim: one Build session can carry the whole refactor.
 
-Check: the user watched the context usage of the first Build session.
+Check: I watched the context usage of the first Build session.
 
 Finding: it reached 65% to 71% after reading the large plan file, so the work was handed to a fresh session with a prompt that named the finished steps, the baseline path, the pinned hashes and the remaining steps.
 
@@ -502,11 +502,11 @@ Claim: steps 3 (sensitivity scopes from the config, bootstrap stream count, benc
 
 Check (agent's reports): after step 3, step 4 and step 7, all three pinned hashes matched (decomposition.csv 5A230308...6B3E, tercile_shares.csv 4235B83B...EA42, panel.csv 0016FAB1...1640), all 26 bootstrap deltas matched with a difference of 0, 43 tests passed, and the pipeline passed (critic 10/10 core plus 4/4 extras, A3 58/58 traced). The agent also ran toy checks in memory on a made-up two-year panel with no drops: L7, L13, L15 and the C10 row-log check passed. It did not run C1 on its own; it said its drop loop is empty by code inspection. The agent also made one unrequested change: _causal_hits now allows the configured remainder group in its vocabulary.
 
-Check (user): at about 15:19 Compare-Object of whr_gap.toml against the backup: only added lines (the step 2 comment and remainder_group, the step 3 comment and the two [[analysis.sensitivity]] blocks), nothing removed. At 15:28 a PowerShell listing of the 2017 ranks 19 to 22 from panel.csv: rank 20 Chile 6.65199995040894, rank 21 United Arab Emirates 6.64799976348877. At 15:38 Select-String of the import lines in critic.py: only standard library, numpy and pandas, with no import from load or analyse.
+Check (me): at about 15:19 Compare-Object of whr_gap.toml against the backup: only added lines (the step 2 comment and remainder_group, the step 3 comment and the two [[analysis.sensitivity]] blocks), nothing removed. At 15:28 a PowerShell listing of the 2017 ranks 19 to 22 from panel.csv: rank 20 Chile 6.65199995040894, rank 21 United Arab Emirates 6.64799976348877. At 15:38 Select-String of the import lines in critic.py: only standard library, numpy and pandas, with no import from load or analyse.
 
-Finding: (a) The agent ran step 3 and step 4 and started the step 7 edit to critic.py without reporting either table. This is the second occurrence after 13:54. My assistant flagged the missing report at about 15:14 and 15:16. The user pressed Deny on the critic.py edit and sent a stop message. The agent stopped, said nothing had been written to critic.py, and reported steps 3 and 4. (b) The agent's report flagged that generality_plan.md section 5 gives the 2017 boundary gap as 0.0000001869 while it computed 0.0040001869. The user's check above gives 6.65199995 minus 6.64799976, about 0.00400019 (my assistant's arithmetic), so the computed value is right and the plan figure is a typo that was not caught when the plan was reviewed. The 2017 boundary is narrow (about 0.004) but not a tie. (c) Repeated habits in this session: at least seven test-suite prompts between 15:05 and 15:37, one of them with pytest although the project uses unittest, and three writing logs to Temp (test_out.txt, test_out4.txt, test_out7.txt); and one `uv run python -` command that fed a script through stdin so its code was not visible. The user denied it and the agent reran the check as visible one-liners. (d) Steps 5 and 6 of the agent's plan (single-file mode; missing policy and optional [expect]/name_check) were skipped by decision. The user ran Select-String on generality_plan.md to confirm what they were. The only part that stayed is that the UAE-drop expectation is optional.
+Finding: (a) The agent ran step 3 and step 4 and started the step 7 edit to critic.py without reporting either table. This is the second occurrence after 13:54. My assistant flagged the missing report at about 15:14 and 15:16. I pressed Deny on the critic.py edit and sent a stop message. The agent stopped, said nothing had been written to critic.py, and reported steps 3 and 4. (b) The agent's report flagged that generality_plan.md section 5 gives the 2017 boundary gap as 0.0000001869 while it computed 0.0040001869. my check above gives 6.65199995 minus 6.64799976, about 0.00400019 (my assistant's arithmetic), so the computed value is right and the plan figure is a typo that was not caught when the plan was reviewed. The 2017 boundary is narrow (about 0.004) but not a tie. (c) Repeated habits in this session: at least seven test-suite prompts between 15:05 and 15:37, one of them with pytest although the project uses unittest, and three writing logs to Temp (test_out.txt, test_out4.txt, test_out7.txt); and one `uv run python -` command that fed a script through stdin so its code was not visible. I denied it and the agent reran the check as visible one-liners. (d) Steps 5 and 6 of the agent's plan (single-file mode; missing policy and optional [expect]/name_check) were skipped by decision. I ran Select-String on generality_plan.md to confirm what they were. The only part that stayed is that the UAE-drop expectation is optional.
 
-Fix: after the stop message the agent reported, and the user approved step 7 with "Report after every step, no exceptions". Step 8 was approved together with removing the WHR wording from load.py L11/L14 ("all five", "after the UAE drop"), which would otherwise appear wrongly in the two-year run.
+Fix: after the stop message the agent reported, and I approved step 7 with "Report after every step, no exceptions". Step 8 was approved together with removing the WHR wording from load.py L11/L14 ("all five", "after the UAE drop"), which would otherwise appear wrongly in the two-year run.
 
 Lesson: a rule stated once in a long prompt is not enough. Say "STOP and report" in each step's instruction. Verify an agent's numbers with a short check of your own where it is cheap.
 
@@ -654,7 +654,7 @@ My assistant's arithmetic (rough, from the printed intervals, not proof): the pl
 
 Fix: A3: reworded config text without typed numbers. A2: not changed for these two runs, because tuning the tolerance after seeing the result would make the check meaningless.
 
-Lesson: the critic caught two real problems on a new dataset, one in our own text and one in its own calibration. The 2020+2021 result is not validated.
+Lesson: the critic caught two real problems on a new dataset, one in the report text in the config and one in its own calibration. The 2020+2021 result is not validated.
 
 ## 6 Dec 2026, Second dataset: run 3 with a loosened placebo tolerance (post-hoc extra), about 20:43-20:53
 
@@ -676,7 +676,7 @@ Type: a claim that no longer held ("48 tests pass"); found by my own re-run befo
 
 Claim: the 48 tests pass, as in the last run at about 18:03.
 
-Check (user): uv run python -m unittest discover -s tests, in the repository folder, before the first commit.
+Check (me): uv run python -m unittest discover -s tests, in the repository folder, before the first commit.
 
 Finding: FAILED (failures=4, errors=12). test_critic.py and test_report.py each have a helper, _valid_run(), that takes the alphabetically last folder in results/ as the fixture. After the second dataset was run, that was a 2020-2021 run, so the tests compared 2015-2019 expectations with 2020-2021 files (errors such as KeyError 2020 and "row not found: India 2019"). The analysis code was not at fault: the golden-hash test and the other tests passed, and the final whr_gap outputs had not changed. The fault was in the tests, and I had taken the old "48 OK" as still true after adding runs to results/.
 
